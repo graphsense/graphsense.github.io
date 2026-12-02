@@ -62,9 +62,10 @@ data ingestion, transformation, and serves the REST API.
 - **REST API** (FastAPI-based) for querying addresses, transactions, entities,
   and exchange rates
 - **TagPack management** for cryptocurrency address attribution
-- **Exchange-rate fetching** from multiple sources (CoinDesk, CoinMarketCap)
+- **Exchange-rate fetching** from multiple sources (CoinMarketCap, CoinGecko, CryptoCompare)
+- **MCP endpoint** at `/mcp`, so LLM clients can query GraphSense directly
 
-Requires Python ≥ 3.10 and a Cassandra cluster as storage backend.
+Requires Python 3.11–3.13 and a Cassandra cluster as storage backend.
 Install via `uv add graphsense-lib[all]`.
 See the [graphsense-lib README](https://github.com/graphsense/graphsense-lib)
 for configuration and deployment details.
@@ -80,8 +81,8 @@ connects to a GraphSense REST API endpoint and runs entirely in the browser.
 - **Custom themes** for branding and visual customisation
 - **Docker support** for containerised deployment
 
-Requires NodeJS. Run `make serve` for development or `make build` to produce a
-production build. Docker Compose deployment is also supported.
+Requires NodeJS 20 or newer. Run `make serve` for development or `make build`
+to produce a production build. Docker Compose deployment is also supported.
 See the [graphsense-dashboard README](https://github.com/graphsense/graphsense-dashboard)
 for setup instructions.
 
