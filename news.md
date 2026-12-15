@@ -48,9 +48,9 @@ This release follows funds through six more bridge protocols, adds actor profile
   <small class="text-muted">(<time datetime="2026-10-29">2026-10-29</time>)</small>
 </h2>
 
-This release replaces the per-network cron jobs with one continuously running sync per network, which keeps the data closer to the chain tip.
+This release adds a daemon mode that replaces the old batch insert and update commands, for an easier setup and data that stays closer to the chain tip.
 
-* `graphsense-cli sync run`: a continuously running sync daemon per network, with scheduled tasks such as the weekly cross-chain public key update
+* Daemon mode (`graphsense-cli sync run`): one continuously running process per network, with scheduled tasks such as the weekly cross-chain public key update
 * Delta Lake compaction no longer deletes files a running Spark job still reads
 * New read-only `quality` commands find tagstore problems such as actor clashes and garbled text; tied cluster tags are picked deterministically
 * REST API: the sunset `/entities` routes are gone (use `/clusters`); the neighbor search answers 400 for unsupported search keys, and the capabilities endpoint lists optional services
