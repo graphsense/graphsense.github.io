@@ -5,6 +5,60 @@ nav_title: News
 description: Latest GraphSense releases, updates, and announcements. Stay informed about new features, supported cryptocurrencies, and platform improvements.
 ---
 
+<h2 id="release-26-12">
+  Release GraphSense 26.12
+  <small class="text-muted">(<time datetime="2026-12-15">2026-12-15</time>)</small>
+</h2>
+
+This release keeps large graphs readable: Pathfinder can now filter the graph by value, time and asset, focus on the trail of one or more addresses, and show an overview map of the whole graph. It also brings a side panel for multi-selections, more swap detection on Ethereum, and expanding that stops at CoinJoins and services.
+
+* Graph filters: hide tiny transfers, pick a time range on an activity strip of transfers per day, or show only some assets; filtered transfers are hidden or greyed out, starting points always stay
+* Focus mode (F): keeps only the sources and destinations of the selection, or the paths between two nodes, with an optional "keep time order" check
+* Overview map of the whole graph when part of it is off screen
+* Multi-selection panel with the value moved into, out of and within the selection, and a toolbar to align, annotate, open in a new tab or remove the selection
+* Search in Pathfinder highlights matching nodes already on the graph; Shift+click adds to the selection
+* Bridge routes: transfers through routers are drawn from the sender to the bridge
+* More Ethereum swaps recognised: PancakeSwap v3, 0x, 1inch limit orders and UniswapX; swaps sent by a relayer are shown for the user, and a swap split over several pools appears as one
+* Expanding stops at CoinJoin transactions and at addresses tagged as services that pool funds, with an explanation
+* The best label of an address prefers attribution tags over mentions
+* MCP tool results carry a readable UTC date next to every timestamp
+* Plenty of fixes and minor improvements
+
+
+<h2 id="release-26-11">
+  Release GraphSense 26.11
+  <small class="text-muted">(<time datetime="2026-11-25">2026-11-25</time>)</small>
+</h2>
+
+This release follows funds through six more bridge protocols, adds actor profiles to the dashboard, and brings a light and dark mode that follows your system.
+
+* Bridges: Ethereum transactions through Across, deBridge, LayerZero (including Stargate and USDT0), Wormhole, Relay and Circle's CCTP are reported as bridges, with their protocol and transfer id; the dashboard names the protocol and links its explorer
+* Bridges are laid out left to right in the order the money moves, and bridges with tokens outside the token list are still drawn
+* Actor profiles: logo, legal name, websites, categories, jurisdictions and social links, plus a list of the actor's tags; actors can be found from the search boxes
+* The search ranks actors by how well they match: exact name first, then name start, then alias
+* Light and dark mode, following the system setting
+* Tag tooltips rank labels, actor labels first, one per line
+* Hovering an address highlights the same address on other chains in the graph
+* Faster label search and best cluster tags; tag lists by actor or label are paged
+* Plenty of fixes and minor improvements
+
+
+<h2 id="release-26-10">
+  Release GraphSense 26.10
+  <small class="text-muted">(<time datetime="2026-10-29">2026-10-29</time>)</small>
+</h2>
+
+This release replaces the per-network cron jobs with one continuously running sync per network, which keeps the data closer to the chain tip.
+
+* `graphsense-cli sync run`: a continuously running sync daemon per network, with scheduled tasks such as the weekly cross-chain public key update
+* Delta Lake compaction no longer deletes files a running Spark job still reads
+* New read-only `quality` commands find tagstore problems such as actor clashes and garbled text; tied cluster tags are picked deterministically
+* REST API: the sunset `/entities` routes are gone (use `/clusters`); the neighbor search answers 400 for unsupported search keys, and the capabilities endpoint lists optional services
+* Bech32 addresses written in upper case, as QR codes show them, are found and treated as the same address
+* Security fix: a failing `graphsense-cli` command no longer prints local variables, which could include passwords and API keys
+* Plenty of fixes and minor improvements
+
+
 <h2 id="release-26-09">
   Release GraphSense 26.09
   <small class="text-muted">(<time datetime="2026-09-30">2026-09-30</time>)</small>
